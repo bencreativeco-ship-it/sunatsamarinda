@@ -320,7 +320,7 @@
 </style>
 <style>
 #beranda{position:relative;isolation:isolate;overflow:hidden}
-#beranda.hero-optibiz-bg{background:linear-gradient(165deg,rgba(17,17,17,.9) 0%,rgba(27,36,82,.82) 42%,rgba(59,70,242,.22) 74%,rgba(247,248,252,.94) 100%)}
+#beranda.hero-optibiz-bg{background:radial-gradient(ellipse at 16% 34%,rgba(3,24,83,.82) 0%,rgba(3,24,83,0) 48%),linear-gradient(105deg,#092c83 0%,#078ec3 49%,#c7e0ef 100%)}
 #beranda>.vanta-net{position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5}
 #beranda>.max-w-6xl{position:relative;z-index:1}
 .word-reveal{display:inline-block;will-change:transform,opacity,filter}
@@ -336,13 +336,14 @@
 #ulasan .review-card{flex:0 0 330px}
 @media(max-width:640px){#ulasan .review-card{flex-basis:285px}}
 .mobile-tabbar{display:none}
+header.sticky{display:none!important}
 @media(max-width:767px){body{padding-bottom:150px!important}.mobile-tabbar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e2e8f0;box-shadow:0 -6px 22px rgba(27,36,82,.08);backdrop-filter:blur(12px)}.mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;color:#64748b;font-size:10px;font-weight:600}.mobile-tabbar a svg{width:19px;height:19px}.mobile-tabbar a:hover,.mobile-tabbar a:focus-visible{color:#3b46f2}.mobile-cta-bar{bottom:64px!important}}
 </style></head>
 <body class="antialiased selection:bg-brand-electric selection:text-white">
 <!-- =====================================================================
        NAVIGATION BAR PUTIH (PILL NAV + BLUE CTA BUTTON)
   ====================================================================== -->
-<header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm">
+<header class="sticky top-0 z-40 bg-transparent border-b border-transparent shadow-none">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
 <!-- Logo Brand -->
 <a class="flex items-center gap-2.5 group shrink-0" href="#beranda">
@@ -380,9 +381,6 @@
 <h1 class="font-heading font-extrabold text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.15] tracking-tight mb-4">
               Jasa Sunat &amp; Khitan Modern Home Visit Samarinda
             </h1>
-<p class="text-slate-200 text-sm sm:text-base leading-relaxed mb-6 max-w-lg">
-              Tim medis datang langsung ke rumah Anda di seluruh wilayah Samarinda. Nyaman, minim nyeri, dan alat steril sekali pakai untuk bayi, anak, sunat gemuk, hingga dewasa.
-            </p>
 <!-- Chip Keunggulan Cepat (Scannable Trust Signals) -->
 <div class="flex flex-wrap items-center gap-2 mb-7">
 <span class="hero-chip"><svg class="w-3.5 h-3.5 text-brand-wa" fill="none" stroke="currentColor" stroke-width="3" viewbox="0 0 24 24"><path d="M5 13l4 4L19 7" stroke-linecap="round" stroke-linejoin="round"></path></svg>Alat Steril Sekali Pakai</span>
@@ -431,9 +429,9 @@
 <div class="lg:col-span-6 relative hero-rise hero-rise-2">
 <div class="relative mx-auto max-w-md lg:max-w-none">
 <!-- Kartu Utama Foto Tindakan Ramah Anak -->
-<div class="rounded-3xl overflow-hidden bg-white p-2.5 shadow-2xl border border-white/60">
-<div class="relative rounded-2xl overflow-hidden aspect-[4/3] sm:aspect-[16/11]">
-<img alt="Layanan Sunat Home Visit Modern di Kota Samarinda" class="w-full h-full object-cover" onerror="this.onerror=null;this.src='https://placehold.co/900x600/1B2452/FFFFFF?text=SUNATSAMARINDA+Home+Visit';" src="https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?auto=format&amp;fit=crop&amp;w=1000&amp;q=80"/>
+<div class="overflow-visible bg-transparent p-0 shadow-none border-0">
+<div class="relative overflow-visible aspect-[3/4] sm:aspect-[2/3] max-h-[680px]">
+<img alt="Anak mengenakan helm astronaut, tampak seluruh tubuh" class="w-full h-full object-contain object-center" onerror="this.onerror=null;this.src='https://placehold.co/900x1200/1B2452/FFFFFF?text=SUNATSAMARINDA';" src="Surprised%20Young%20Astronaut%20Holding%20Helmet.png"/>
 <div class="absolute inset-0 bg-gradient-to-t from-brand-midnight/65 via-transparent to-transparent"></div>
 <div class="absolute bottom-3.5 left-3.5 right-3.5 flex items-center justify-between text-white">
 <div>
@@ -444,13 +442,12 @@
 </div>
 </div>
 </div>
-<!-- Floating Highlight Card (Mengadopsi Kotak Statistik Miring/Menonjol Optibiz) -->
-<div class="mt-4 sm:mt-0 sm:absolute sm:-bottom-5 sm:-right-3 bg-brand-electric text-white rounded-2xl px-5 py-3.5 shadow-xl border border-indigo-300/30 flex items-center gap-3.5">
-<span class="font-heading font-extrabold text-2xl sm:text-3xl leading-none">4+</span>
-<div class="text-xs leading-tight text-indigo-100">
-<strong class="block text-white font-heading text-sm">Metode Sunat</strong>
-                  Konvensional, Laser, Lem &amp; Ring
-                </div>
+<!-- Floating trust boxes -->
+<div class="absolute -top-3 left-2 sm:-left-5 bg-white text-brand-navy rounded-2xl px-4 py-3 shadow-xl border border-white/70 flex items-center gap-3">
+<span class="w-9 h-9 rounded-full bg-brand-electric/10 text-brand-electric flex items-center justify-center font-bold">✓</span><div class="text-xs leading-tight"><strong class="block font-heading text-sm">Sejak 2020</strong><span class="text-slate-500">Melayani keluarga Samarinda</span></div>
+</div>
+<div class="absolute -bottom-4 right-1 sm:-right-4 bg-brand-electric text-white rounded-2xl px-5 py-3.5 shadow-xl border border-indigo-300/30 flex items-center gap-3.5">
+<span class="font-heading font-extrabold text-2xl sm:text-3xl leading-none">1000+</span><div class="text-xs leading-tight text-indigo-100"><strong class="block text-white font-heading text-sm">Pasien</strong></div>
 </div>
 </div>
 </div>
@@ -458,9 +455,8 @@
 </div>
 </section><section aria-labelledby="reviews-heading" class="reviews-section py-12 sm:py-16 bg-brand-cool overflow-hidden" id="ulasan">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-7 sm:mb-9">
-<span class="text-xs font-bold uppercase tracking-wider text-brand-electric">Cerita Orang Tua</span>
-<h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-brand-midnight mt-1" id="reviews-heading">Ulasan Sunat Home Visit Samarinda</h2>
-<p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">Pengalaman keluarga setelah menggunakan layanan sunat panggilan ke rumah.</p>
+<h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-brand-midnight mt-1" id="reviews-heading">Testimoni Sunat Home Visit Samarinda</h2>
+<p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">Pengalaman orang tua menggunakan layanan sunat anak panggilan ke rumah.</p>
 </div>
 <div aria-label="Ulasan orang tua yang bergerak" class="reviews-marquee-wrap">
 <div class="reviews-marquee reviews-left">
@@ -677,7 +673,7 @@
     ====================================================================== -->
 <section class="py-12 sm:py-20 bg-brand-cool overflow-hidden" id="galeri">
 <div class="max-w-6xl mx-auto px-4 sm:px-6 mb-8 sm:mb-10">
-<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div><span class="text-xs font-bold uppercase tracking-wider text-brand-electric">Dokumentasi Home Visit</span><h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-brand-midnight mt-1">Senyum Jagoan Setelah Sunat</h2><p class="text-sm text-slate-600 mt-2 max-w-2xl">Dokumentasi momen anak bersama keluarga setelah layanan sunat home visit di Samarinda.</p></div></div>
+<div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4"><div><h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-brand-midnight mt-1">Momen Bahagia Setelah Sunat Anak</h2><p class="text-sm text-slate-600 mt-2 max-w-2xl">Dokumentasi anak dan keluarga setelah layanan sunat home visit di Samarinda.</p></div></div>
 </div>
 <!-- GALERI FOTO DOKUMENTASI PASIEN (FOTO DIUNGGAH PENGGUNA) -->
 <div class="marquee-wrapper relative w-full mb-10 sm:mb-12">
