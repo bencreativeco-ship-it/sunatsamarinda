@@ -83,7 +83,8 @@
     }
 
     .marquee-wrapper:hover .marquee-track,
-    .marquee-wrapper:active .marquee-track {
+    .marquee-wrapper:active .marquee-track,
+    .marquee-wrapper.is-interacting .marquee-track {
       animation-play-state: paused;
     }
 
@@ -208,8 +209,8 @@
       .reviews-right { animation-duration: 42s; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .reviews-marquee { animation: none !important; transform: none !important; }
-      .reviews-marquee-wrap { overflow-x: auto; }
+      /* Ulasan tetap bergerak sesuai kebutuhan halaman; hanya marquee non-review yang dinonaktifkan. */
+      /* Keep the documentation marquee running; only native smooth-scroll preferences apply. */
     }
 
     /* ============================================================
@@ -329,10 +330,13 @@
 @media(prefers-reduced-motion:reduce){#beranda>.vanta-net,.feature-lottie{display:none!important}.word-reveal{opacity:1!important;filter:none!important;transform:none!important}}
 .reviews-marquee-wrap-second{display:none!important}
 #ulasan .reviews-marquee-wrap{overflow:hidden;mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent);-webkit-mask-image:linear-gradient(to right,transparent,#000 5%,#000 95%,transparent)}
-#ulasan .reviews-marquee{display:flex;width:max-content;animation:review-marquee-left 32s linear infinite}
+#ulasan .reviews-marquee{display:flex;width:max-content;animation:review-marquee-left 80s linear infinite}
+#ulasan .reviews-marquee-wrap:hover .reviews-marquee,#ulasan .reviews-marquee-wrap:focus-within .reviews-marquee,#ulasan .reviews-marquee-wrap:active .reviews-marquee,#ulasan .reviews-marquee-wrap.is-interacting .reviews-marquee{animation-play-state:paused}
 #ulasan .review-group{flex-flow:row nowrap;gap:16px}
 #ulasan .review-card{flex:0 0 330px}
 @media(max-width:640px){#ulasan .review-card{flex-basis:285px}}
+.mobile-tabbar{display:none}
+@media(max-width:767px){body{padding-bottom:150px!important}.mobile-tabbar{position:fixed;z-index:60;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e2e8f0;box-shadow:0 -6px 22px rgba(27,36,82,.08);backdrop-filter:blur(12px)}.mobile-tabbar a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:48px;color:#64748b;font-size:10px;font-weight:600}.mobile-tabbar a svg{width:19px;height:19px}.mobile-tabbar a:hover,.mobile-tabbar a:focus-visible{color:#3b46f2}.mobile-cta-bar{bottom:64px!important}}
 </style></head>
 <body class="antialiased selection:bg-brand-electric selection:text-white">
 <!-- =====================================================================
@@ -470,7 +474,6 @@
 <div aria-hidden="true" class="review-group"><article class="review-card"><div class="review-quote-mark">“</div><p class="review-quote">Praktis banget nggak perlu macet-macetan ke luar rumah. Nakesnya ramah dan jelas banget kasih arahan.</p><div class="review-card-divider"></div><div class="review-person"><strong>Pak Dimas</strong><span>Samarinda Seberang</span></div></article><article class="review-card"><div class="review-quote-mark">“</div><p class="review-quote">Ambil metode Ring, anak nggak rewel dan lebih gampang gerak. Enak banget sunat samarinda karena ditangani langsung di rumah.</p><div class="review-card-divider"></div><div class="review-person"><strong>Bunda Alif</strong><span>Loa Janan Ilir</span></div></article><article class="review-card"><div class="review-quote-mark">“</div><p class="review-quote">Dari awal chat sampai selesai tindakan responnya cepat dan ramah. Kontrolnya juga dibantu ingetin, jadi tenang.</p><div class="review-card-divider"></div><div class="review-person"><strong>Ibu Tari</strong><span>Palaran</span></div></article><article class="review-card"><div class="review-quote-mark">“</div><p class="review-quote">Metode Laser prosesnya sat-set, anak nggak banyak drama. Cukup rebahan di kamar sendiri, beres deh.</p><div class="review-card-divider"></div><div class="review-person"><strong>Ayah Bagas</strong><span>Sambutan</span></div></article><article class="review-card"><div class="review-quote-mark">“</div><p class="review-quote">Puas banget pakai home visit sunat samarinda, suasananya bikin anak nyaman. Nakesnya juga teliti dan sopan.</p><div class="review-card-divider"></div><div class="review-person"><strong>Bunda Zayn</strong><span>Damanhuri, Samarinda Utara</span></div></article></div>
 </div>
 </div>
-<p class="max-w-6xl mx-auto px-4 sm:px-6 mt-5 text-[11px] leading-relaxed text-slate-500">Ulasan bergerak otomatis. Arahkan kursor atau fokuskan dengan keyboard untuk menjeda sementara.</p>
 </section>
 <!-- =====================================================================
          SECTION 2: STRIP GELAP & 4 METODE SUNAT (MOBILE SWIPE + LINK WA)
@@ -1029,6 +1032,8 @@ window.addEventListener('load',()=>{
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,hero=document.querySelector('#beranda');if(!hero)return;
  const reviewTrack=document.querySelector('#ulasan .reviews-marquee'),reviewGroups=reviewTrack?[...reviewTrack.querySelectorAll(':scope > .review-group')]:[];
  if(reviewTrack&&reviewGroups.length){const cards=reviewGroups.flatMap(g=>[...g.querySelectorAll('.review-card')]).slice(0,15);reviewTrack.replaceChildren();const group=document.createElement('div');group.className='review-group';cards.forEach(card=>group.append(card));const loop=group.cloneNode(true);loop.setAttribute('aria-hidden','true');reviewTrack.append(group,loop);document.querySelectorAll('.reviews-marquee-wrap-second').forEach(el=>el.remove())}
+ document.querySelectorAll('#ulasan .reviews-marquee-wrap').forEach(wrap=>{wrap.addEventListener('pointerdown',()=>wrap.classList.add('is-interacting'));['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>wrap.addEventListener(type,()=>wrap.classList.remove('is-interacting')))});
+ document.querySelectorAll('.marquee-wrapper').forEach(wrap=>{wrap.addEventListener('pointerdown',()=>wrap.classList.add('is-interacting'));['pointerup','pointercancel','pointerleave','lostpointercapture'].forEach(type=>wrap.addEventListener(type,()=>wrap.classList.remove('is-interacting')))});
  document.querySelector('#trust-stats')?.remove();
  const rating=document.querySelector('#beranda [aria-label="Rating 5 bintang"]');rating?.closest('.flex.flex-col')?.remove();
  document.querySelectorAll('#beranda .inline-flex').forEach(el=>{if(el.textContent.includes('Home Visit Sunat Modern Samarinda'))el.remove()});
@@ -1042,5 +1047,12 @@ window.addEventListener('load',()=>{
  const host=document.querySelector('#keunggulan');if(host&&window.lottie){const box=document.createElement('div');box.className='feature-lottie';box.setAttribute('aria-hidden','true');host.append(box);lottie.loadAnimation({container:box,renderer:'svg',loop:true,autoplay:true,animationData:{v:'5.7.4',fr:24,ip:0,op:72,w:100,h:100,nm:'Gentle feature pulse',ddd:0,assets:[],layers:[{ddd:0,ind:1,ty:4,nm:'Pulse',sr:1,ks:{o:{a:0,k:100},r:{a:0,k:0},p:{a:0,k:[50,50,0]},a:{a:0,k:[0,0,0]},s:{a:1,k:[{t:0,s:[92,92,100],e:[108,108,100]},{t:36,s:[108,108,100],e:[92,92,100]},{t:72,s:[92,92,100]}]}},ao:0,shapes:[{ty:'gr',it:[{ty:'el',p:{a:0,k:[0,0]},s:{a:0,k:[58,58]},nm:'Circle'},{ty:'st',c:{a:0,k:[.231,.275,.949,1]},o:{a:0,k:45},w:{a:0,k:4},lc:2,lj:2,nm:'Stroke'},{ty:'tr',p:{a:0,k:[0,0]},a:{a:0,k:[0,0]},s:{a:0,k:[100,100]},r:{a:0,k:0},o:{a:0,k:100}}]}],ip:0,op:72,st:0,bm:0}]}})}
 });
 </script>
+<nav class="mobile-tabbar" aria-label="Navigasi utama mobile">
+<a href="#beranda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-6v-7h-4v7H4a1 1 0 0 1-1-1V10Z" stroke-linejoin="round"/></svg><span>Beranda</span></a>
+<a href="#metode-layanan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span>Metode</span></a>
+<a href="#keunggulan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Home Visit</span></a>
+<a href="#ulasan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" stroke-linejoin="round"/></svg><span>Ulasan</span></a>
+<a href="https://wa.me/6285350001690?text=Halo%20SUNATSAMARINDA%2C%20saya%20ingin%20konsultasi." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a9.5 9.5 0 0 0-8.2 14.3L2.5 22l5.9-1.5A9.5 9.5 0 1 0 12 2Zm0 17.2a7.6 7.6 0 0 1-3.9-1.1l-.3-.2-3.5.9.9-3.4-.2-.4A7.5 7.5 0 1 1 12 19.2Z"/></svg><span>WhatsApp</span></a>
+</nav>
 </body>
 </html>
