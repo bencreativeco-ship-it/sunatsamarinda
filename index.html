@@ -222,24 +222,6 @@
     }
     .review-card .review-quote-mark { height: 18px; font-size: 32px; margin-top: 0; }
 
-    /* Carousel geser untuk informasi yang sebelumnya menumpuk (mobile) */
-    .feat-grid {
-      display: flex;
-      gap: 14px;
-      overflow-x: auto;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: none;
-      -ms-overflow-style: none;
-      padding-bottom: 4px;
-    }
-    .feat-grid::-webkit-scrollbar { display: none; }
-    .feat-grid > * { flex: 0 0 82%; scroll-snap-align: start; }
-    @media (min-width: 640px) {
-      .feat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; overflow: visible; }
-      .feat-grid > * { flex: none; }
-    }
-
     /* Sticky CTA WhatsApp (khusus mobile) */
     body { padding-bottom: 76px; }
     @media (min-width: 768px) { body { padding-bottom: 0; } }
@@ -662,72 +644,46 @@
          SECTION 4: KEUNGGULAN HOME VISIT & ALUR PEMESANAN
     ====================================================================== -->
     <section class="py-14 sm:py-20 bg-brand-navy text-white relative overflow-hidden" id="keunggulan">
-      <div class="max-w-6xl mx-auto px-4 sm:px-6 relative z-10">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <!-- Kiri: Keunggulan -->
-          <div class="lg:col-span-6">
-            <h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white mb-7 leading-tight">
-              Anak Lebih Tenang Sunat di Rumah Sendiri
-            </h2>
+      <div class="max-w-4xl mx-auto px-4 sm:px-6 relative z-10">
+        <!-- Header Section Terpusat -->
+        <div class="text-center mb-8 sm:mb-10">
+          <h2 class="font-heading font-bold text-2xl sm:text-3xl lg:text-4xl text-white leading-tight">
+            Anak Lebih Tenang Sunat di Rumah Sendiri
+          </h2>
+        </div>
 
-            <!-- Swipeable on mobile, 2x2 grid on tablet/desktop -->
-            <div class="feat-grid">
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
-                <div class="w-10 h-10 rounded-xl bg-brand-electric text-white flex items-center justify-center font-bold mb-3">01</div>
-                <h3 class="font-heading font-bold text-base mb-1.5">Bius Ramah Anak</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">Teknik anestesi lokal dengan jarum super halus sehingga anak tetap rileks dan tidak trauma.</p>
+        <!-- Kartu Alur Pemesanan (Terpusat & Proporsional) -->
+        <div class="max-w-xl mx-auto">
+          <div class="rounded-3xl bg-white text-brand-midnight p-6 sm:p-8 shadow-2xl border border-slate-100">
+            <div class="mb-6 text-center sm:text-left">
+              <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-electric bg-brand-electric/10 px-3 py-1 rounded-full mb-2">Alur Pemesanan</span>
+              <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-brand-navy leading-snug">
+                3 Langkah Mudah Panggil Sunat ke Rumah
+              </h3>
+            </div>
+
+            <div class="relative space-y-3.5 mb-7">
+              <!-- Langkah 1 -->
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
+                <div class="w-9 h-9 rounded-full bg-brand-electric text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">1</div>
+                <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Konsultasi &amp; Pilih Metode via WhatsApp</h4>
               </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
-                <div class="w-10 h-10 rounded-xl bg-brand-electric text-white flex items-center justify-center font-bold mb-3">02</div>
-                <h3 class="font-heading font-bold text-base mb-1.5">Paket Lengkap di Rumah</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">Sudah termasuk obat pasca tindakan, celana sunat khusus, serta panduan perawatan harian.</p>
+              <!-- Langkah 2 -->
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
+                <div class="w-9 h-9 rounded-full bg-brand-electric text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">2</div>
+                <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Tentukan Hari, Jam &amp; Share Lokasi</h4>
               </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
-                <div class="w-10 h-10 rounded-xl bg-brand-electric text-white flex items-center justify-center font-bold mb-3">03</div>
-                <h3 class="font-heading font-bold text-base mb-1.5">Jangkauan Seluruh Samarinda</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">Melayani Samarinda Ulu, Ilir, Utara, Sungai Kunjang, Samarinda Seberang, Sambutan, Palaran &amp; Loa Janan Ilir.</p>
-              </div>
-              <div class="rounded-2xl bg-white/10 border border-white/15 p-5 backdrop-blur-sm">
-                <div class="w-10 h-10 rounded-xl bg-brand-electric text-white flex items-center justify-center font-bold mb-3">04</div>
-                <h3 class="font-heading font-bold text-base mb-1.5">Gratis Kontrol &amp; Konsultasi</h3>
-                <p class="text-xs text-slate-300 leading-relaxed">Pemantauan penyembuhan via WhatsApp hingga sembuh total serta gratis kontrol 1x jika diperlukan.</p>
+              <!-- Langkah 3 -->
+              <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
+                <div class="w-9 h-9 rounded-full bg-brand-wa text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">3</div>
+                <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Tim Medis Datang &amp; Tindakan Selesai</h4>
               </div>
             </div>
-          </div>
 
-          <!-- Kanan: 3 Langkah Mudah Booking Home Visit -->
-          <div class="lg:col-span-6">
-            <div class="rounded-3xl bg-white text-brand-midnight p-6 sm:p-8 shadow-2xl border border-slate-100">
-              <div class="mb-6">
-                <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-brand-electric bg-brand-electric/10 px-3 py-1 rounded-full mb-2">Alur Pemesanan</span>
-                <h3 class="font-heading font-extrabold text-xl sm:text-2xl text-brand-navy leading-snug">
-                  3 Langkah Mudah Panggil Sunat ke Rumah
-                </h3>
-              </div>
-
-              <div class="relative space-y-3.5 mb-7">
-                <!-- Langkah 1 -->
-                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
-                  <div class="w-9 h-9 rounded-full bg-brand-electric text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">1</div>
-                  <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Konsultasi &amp; Pilih Metode via WhatsApp</h4>
-                </div>
-                <!-- Langkah 2 -->
-                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
-                  <div class="w-9 h-9 rounded-full bg-brand-electric text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">2</div>
-                  <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Tentukan Hari, Jam &amp; Share Lokasi</h4>
-                </div>
-                <!-- Langkah 3 -->
-                <div class="flex items-center gap-3.5 p-3.5 rounded-2xl bg-brand-cool border border-slate-200/70">
-                  <div class="w-9 h-9 rounded-full bg-brand-wa text-white font-heading font-bold text-sm flex items-center justify-center shrink-0 shadow-sm">3</div>
-                  <h4 class="font-heading font-bold text-sm sm:text-base text-brand-navy leading-snug">Tim Medis Datang &amp; Tindakan Selesai</h4>
-                </div>
-              </div>
-
-              <a class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-electric hover:bg-brand-royal text-white font-heading font-bold text-sm py-4 px-6 rounded-2xl cta-electric-shadow transition-all" href="https://wa.me/6285350001690?text=Halo%20Admin%20SUNATSAMARINDA,%20saya%20ingin%20booking%20jadwal%20Home%20Visit.%0ANama%20Anak:%20%0AUsia:%20%0AAlamat%20Samarinda:%20" rel="noopener noreferrer" target="_blank">
-                <span>Booking Jadwal Home Visit Sekarang</span>
-                <span>→</span>
-              </a>
-            </div>
+            <a class="w-full inline-flex items-center justify-center gap-2.5 bg-brand-electric hover:bg-brand-royal text-white font-heading font-bold text-sm py-4 px-6 rounded-2xl cta-electric-shadow transition-all" href="https://wa.me/6285350001690?text=Halo%20Admin%20SUNATSAMARINDA,%20saya%20ingin%20booking%20jadwal%20Home%20Visit.%0ANama%20Anak:%20%0AUsia:%20%0AAlamat%20Samarinda:%20" rel="noopener noreferrer" target="_blank">
+              <span>Booking Jadwal Home Visit Sekarang</span>
+              <span>→</span>
+            </a>
           </div>
         </div>
       </div>
